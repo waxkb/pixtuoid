@@ -13,6 +13,18 @@
     "readme": true
   },
   {
+    "id": "nix",
+    "label": "Nix",
+    "blurb": "NixOS or nix-darwin",
+    "cmds": [
+      "# flakes enabled",
+      "inputs.pixtuoid.url = \"github:pixtuoid/pixtuoid\"; # flake.nix",
+      "environment.systemPackages = [ inputs.pixtuoid.packages.${pkgs.system}.default ]; # config.nix"
+    ],
+    "lang": "nix",
+    "readme": true
+  },
+  {
     "id": "cargo",
     "label": "Cargo",
     "cmds": ["# Linux needs pkg-config, ALSA headers", "cargo install pixtuoid pixtuoid-hook"],
@@ -24,7 +36,7 @@
     "cmds": [
       "# prebuilt binaries for macOS (.tar.gz) and Windows (.zip):",
       "# https://github.com/pixtuoid/pixtuoid/releases/latest",
-      "# Linux: use Homebrew or Cargo"
+      "# Linux: use Homebrew, Nix, or Cargo"
     ],
     "readme": false
   }

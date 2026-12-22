@@ -20,6 +20,12 @@ You need a recent stable Rust toolchain and [`mise`](https://mise.jdx.dev),
 and, with no GPU driver, Mesa's software Vulkan for the GPU
 tests (`apt install mesa-vulkan-drivers`).
 
+On NixOS or nix-darwin, `nix develop` gives a shell with Rust, `just`,
+`cargo-nextest`, Node, Python and the linters, plus the build's system
+libraries; its `rustc` is nixpkgs', not `rust-toolchain.toml`'s. Run
+`git config core.hooksPath .githooks` once for the hooks; `just setup-tools`
+needs `rustup` and `mise`.
+
 ```bash
 just              # list recipes
 just preflight    # the pre-push gate; `full` adds some of CI's other Rust recipes (`just --list` shows which)

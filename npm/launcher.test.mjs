@@ -73,6 +73,7 @@ test("pixtuoid sends a platform no package ships for to a source install", (t) =
   assert.match(r.stderr, new RegExp(`no prebuilt binary for ${process.platform}-${process.arch}`));
   assert.match(r.stderr, /brew install pixtuoid/);
   assert.match(r.stderr, /cargo install pixtuoid pixtuoid-hook/);
+  assert.match(r.stderr, /nix profile install github:pixtuoid\/pixtuoid/);
   assert.doesNotMatch(r.stderr, /releases/, "no release carries a build for it");
 });
 

@@ -72,6 +72,13 @@ brew install pixtuoid
 ```bash
 npm install -g pixtuoid
 ```
+
+**Nix** (NixOS or nix-darwin; flakes enabled):
+
+```nix
+inputs.pixtuoid.url = "github:pixtuoid/pixtuoid"; # flake.nix
+environment.systemPackages = [ inputs.pixtuoid.packages.${pkgs.system}.default ]; # config.nix
+```
 <!-- install:end -->
 
 Then:
