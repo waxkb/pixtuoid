@@ -61,6 +61,7 @@ body:
         - Kimi Code CLI
         - Jcode
         - DeepSeek Harness
+        - Pi
         - Other (note it below)
         - Not applicable
     validations:

@@ -996,6 +996,28 @@ pub mod pixtuoid_core::source::openclaw
 pub const pixtuoid_core::source::openclaw::SOURCE_NAME: &str
 pub mod pixtuoid_core::source::opencode
 pub const pixtuoid_core::source::opencode::SOURCE_NAME: &str
+pub mod pixtuoid_core::source::pi
+pub struct pixtuoid_core::source::pi::PiSource
+pub pixtuoid_core::source::pi::PiSource::sessions_root: std::path::PathBuf
+impl pixtuoid_core::source::pi::PiSource
+pub fn pixtuoid_core::source::pi::PiSource::default_paths() -> core::option::Option<Self>
+impl core::fmt::Debug for pixtuoid_core::source::pi::PiSource
+pub fn pixtuoid_core::source::pi::PiSource::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl pixtuoid_core::Source for pixtuoid_core::source::pi::PiSource
+pub fn pixtuoid_core::source::pi::PiSource::name(&self) -> &str
+pub async fn pixtuoid_core::source::pi::PiSource::run(alloc::boxed::Box<Self>, pixtuoid_core::TaggedSender) -> anyhow::Result<()>
+impl core::marker::Freeze for pixtuoid_core::source::pi::PiSource
+impl core::marker::Send for pixtuoid_core::source::pi::PiSource
+impl core::marker::Sync for pixtuoid_core::source::pi::PiSource
+impl core::marker::Unpin for pixtuoid_core::source::pi::PiSource
+impl core::marker::UnsafeUnpin for pixtuoid_core::source::pi::PiSource
+impl core::panic::unwind_safe::RefUnwindSafe for pixtuoid_core::source::pi::PiSource
+impl core::panic::unwind_safe::UnwindSafe for pixtuoid_core::source::pi::PiSource
+pub const pixtuoid_core::source::pi::SOURCE_NAME: &str
+pub fn pixtuoid_core::source::pi::decode_pi_line(&str, &str, serde_json::value::Value) -> alloc::vec::Vec<pixtuoid_core::source::AgentEvent>
+pub fn pixtuoid_core::source::pi::pi_agent_dir() -> core::option::Option<std::path::PathBuf>
+pub fn pixtuoid_core::source::pi::pi_extensions_dir() -> core::option::Option<std::path::PathBuf>
+pub fn pixtuoid_core::source::pi::pi_id_from_path(&std::path::Path) -> alloc::string::String
 pub mod pixtuoid_core::source::reasonix
 pub const pixtuoid_core::source::reasonix::SOURCE_NAME: &str
 #[non_exhaustive] pub enum pixtuoid_core::source::AgentEvent
@@ -1275,6 +1297,9 @@ pub async fn pixtuoid_core::source::hook::HookRouter::run(alloc::boxed::Box<Self
 impl pixtuoid_core::Source for pixtuoid_core::source::omp::OmpSource
 pub fn pixtuoid_core::source::omp::OmpSource::name(&self) -> &str
 pub async fn pixtuoid_core::source::omp::OmpSource::run(alloc::boxed::Box<Self>, pixtuoid_core::TaggedSender) -> anyhow::Result<()>
+impl pixtuoid_core::Source for pixtuoid_core::source::pi::PiSource
+pub fn pixtuoid_core::source::pi::PiSource::name(&self) -> &str
+pub async fn pixtuoid_core::source::pi::PiSource::run(alloc::boxed::Box<Self>, pixtuoid_core::TaggedSender) -> anyhow::Result<()>
 pub fn pixtuoid_core::source::display_name(&str) -> core::option::Option<&'static str>
 pub fn pixtuoid_core::source::pid_start_marker(i32) -> core::option::Option<u64>
 pub type pixtuoid_core::source::TaggedReceiver = tokio::sync::mpsc::bounded::Receiver<(pixtuoid_core::source::Transport, pixtuoid_core::source::AgentEvent)>
@@ -2247,5 +2272,8 @@ pub async fn pixtuoid_core::source::hook::HookRouter::run(alloc::boxed::Box<Self
 impl pixtuoid_core::Source for pixtuoid_core::source::omp::OmpSource
 pub fn pixtuoid_core::source::omp::OmpSource::name(&self) -> &str
 pub async fn pixtuoid_core::source::omp::OmpSource::run(alloc::boxed::Box<Self>, pixtuoid_core::TaggedSender) -> anyhow::Result<()>
+impl pixtuoid_core::Source for pixtuoid_core::source::pi::PiSource
+pub fn pixtuoid_core::source::pi::PiSource::name(&self) -> &str
+pub async fn pixtuoid_core::source::pi::PiSource::run(alloc::boxed::Box<Self>, pixtuoid_core::TaggedSender) -> anyhow::Result<()>
 pub type pixtuoid_core::TaggedReceiver = tokio::sync::mpsc::bounded::Receiver<(pixtuoid_core::source::Transport, pixtuoid_core::source::AgentEvent)>
 pub type pixtuoid_core::TaggedSender = tokio::sync::mpsc::bounded::Sender<(pixtuoid_core::source::Transport, pixtuoid_core::source::AgentEvent)>

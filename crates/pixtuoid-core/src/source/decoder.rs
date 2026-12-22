@@ -1833,7 +1833,7 @@ mod tests {
     fn every_agent_decoder_caps_its_tool_display() {
         use crate::source::{
             antigravity, claude_code, codewhale, codex, copilot, dsh, grok, hermes, jcode, kimi,
-            omp, opencode, reasonix, registry,
+            omp, opencode, pi, reasonix, registry,
         };
         use serde_json::json;
         use std::collections::HashSet;
@@ -1902,6 +1902,17 @@ mod tests {
                     omp::decode_omp_line(
                         "/o/s.jsonl",
                         "omp",
+                        json!({"type":"message","message":{"role":"assistant","content":[
+                            {"type":"toolCall","id":"t1","name":name,"arguments":{"command":tgt}}]}}),
+                    )
+                }),
+            ),
+            (
+                pi::SOURCE_NAME,
+                Box::new(|| {
+                    pi::decode_pi_line(
+                        "/p/s.jsonl",
+                        "pi",
                         json!({"type":"message","message":{"role":"assistant","content":[
                             {"type":"toolCall","id":"t1","name":name,"arguments":{"command":tgt}}]}}),
                     )
@@ -2051,7 +2062,7 @@ mod tests {
     fn every_agent_decoder_caps_its_user_action_request_reason() {
         use crate::source::{
             antigravity, claude_code, codewhale, codex, copilot, dsh, grok, hermes, jcode, kimi,
-            omp, opencode, reasonix, registry,
+            omp, opencode, pi, reasonix, registry,
         };
         use serde_json::json;
         use std::collections::HashSet;
@@ -2235,6 +2246,18 @@ mod tests {
                     .expect("kimi decodes")
                 }),
             ),
+            (
+                pi::SOURCE_NAME,
+                ReasonKind::NoReason,
+                Box::new(|| {
+                    pi::decode_pi_line(
+                        "/p/s.jsonl",
+                        "pi",
+                        json!({"type":"message","message":{"role":"toolResult","toolCallId":"t1",
+                            "toolName":"bash","content":[{"type":"text","text":raw}]}}),
+                    )
+                }),
+            ),
         ];
 
         for (src, kind, decode) in &table {
@@ -2370,7 +2393,7 @@ mod tests {
         use crate::source::drift::DriftKind;
         use crate::source::{
             antigravity, claude_code, codewhale, codex, dsh, grok, hermes, jcode, kimi, omp,
-            opencode, reasonix,
+            opencode, pi, reasonix,
         };
         let rows = [
             (
@@ -2430,6 +2453,11 @@ mod tests {
             (dsh::SOURCE_NAME, json!({"type": "tool_call"}), "sessionId"),
             (
                 omp::SOURCE_NAME,
+                json!({"type": "session_start"}),
+                "sessionId",
+            ),
+            (
+                pi::SOURCE_NAME,
                 json!({"type": "session_start"}),
                 "sessionId",
             ),
@@ -2522,7 +2550,7 @@ mod tests {
         use crate::source::drift::DriftKind;
         use crate::source::{
             antigravity, claude_code, codewhale, codex, dsh, grok, hermes, jcode, kimi, omp,
-            opencode, reasonix,
+            opencode, pi, reasonix,
         };
         const UNKNOWN: &str = "NoSuchEvent";
         let rows = [
@@ -2568,6 +2596,7 @@ mod tests {
             ),
             (dsh::SOURCE_NAME, json!({"type": UNKNOWN, "sessionId": "s"})),
             (omp::SOURCE_NAME, json!({"type": UNKNOWN, "sessionId": "s"})),
+            (pi::SOURCE_NAME, json!({"type": UNKNOWN, "sessionId": "s"})),
             (
                 opencode::SOURCE_NAME,
                 json!({"type": UNKNOWN, "data": {"sessionID": "s"}}),

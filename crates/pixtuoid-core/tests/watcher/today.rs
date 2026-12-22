@@ -14,6 +14,7 @@ use pixtuoid_core::source::claude_code::ClaudeCodeSource;
 use pixtuoid_core::source::codex::CodexSource;
 use pixtuoid_core::source::copilot::CopilotSource;
 use pixtuoid_core::source::omp::OmpSource;
+use pixtuoid_core::source::pi::PiSource;
 use pixtuoid_core::source::registry::{descriptor_for, registered_source_names};
 use pixtuoid_core::source::{AgentEvent, DynSource, TaggedSender, Transport};
 use pixtuoid_core::{Reducer, SceneState};
@@ -50,6 +51,7 @@ pub(crate) fn spawn_source(
             sessions_root: root,
         }),
         "omp" => Box::new(OmpSource::single_root(root)),
+        "pi" => Box::new(PiSource::single_root(root)),
         "antigravity" => Box::new(AntigravitySource { brain_root: root }),
         other => panic!("{other} reads transcripts: drive it here"),
     };

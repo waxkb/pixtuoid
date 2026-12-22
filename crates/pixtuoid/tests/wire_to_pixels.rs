@@ -228,6 +228,13 @@ fn agent_cases() -> Vec<WireCase> {
             must_reach: &[Reach::RequiresAction],
         },
         WireCase {
+            name: "pi",
+            source: "pi",
+            fixture: "pi/fixtures/tool-run-hermetic",
+            wire: Wire::Transcript { seeded: false },
+            must_reach: &[Reach::Running],
+        },
+        WireCase {
             name: "grok",
             source: "grok",
             fixture: "grok/fixtures/permission-hermetic/hook-payloads.jsonl",

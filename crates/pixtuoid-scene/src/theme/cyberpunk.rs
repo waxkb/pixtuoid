@@ -540,6 +540,11 @@ pub static CYBERPUNK: Theme = Theme {
             g: 0xc0,
             b: 0x80,
         },
+        pi: Rgb {
+            r: 0xe6,
+            g: 0xbe,
+            b: 0x00,
+        }, // wheat gold (brand-constant)
         dsh: Rgb {
             r: 0x4d,
             g: 0x6b,

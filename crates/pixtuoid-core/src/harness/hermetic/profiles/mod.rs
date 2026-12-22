@@ -18,6 +18,7 @@ pub(super) mod kimi;
 pub(super) mod omp;
 pub(super) mod openclaw;
 pub(super) mod opencode;
+pub(super) mod pi;
 pub(super) mod reasonix;
 
 /// The scripted model's `/v1` base, as a profile's env or config spells it.

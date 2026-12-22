@@ -562,6 +562,11 @@ pub static NORMAL: Theme = Theme {
             g: 0xc0,
             b: 0x80,
         },
+        pi: Rgb {
+            r: 0xbe,
+            g: 0x96,
+            b: 0x36,
+        }, // wheat gold (brand-constant)
         dsh: Rgb {
             r: 0x4d,
             g: 0x6b,

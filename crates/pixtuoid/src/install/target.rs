@@ -743,6 +743,34 @@ pub(crate) const OMP: Target = Target {
     registers: || pixtuoid_core::source::omp::DECODED_HOOK_EVENTS.to_vec(),
 };
 
+pub(crate) const PI: Target = Target {
+    name: "pi",
+    core_source: pixtuoid_core::source::pi::SOURCE_NAME,
+    default_config_path: crate::install::pi::default_config_path,
+    hook_command: crate::install::pi::hook_command,
+    primary: Primary::Owned {
+        render: crate::install::pi::render_extension,
+        installed_shim: crate::install::verify::baked_shim,
+        holds_hooks: crate::install::pi::holds_hooks,
+        removed: || Ok(crate::install::pi::REMOVED_STUB.to_owned()),
+        verify_schema: crate::install::pi::verify_schema,
+        retired: None,
+    },
+    binary_strategy: BinaryStrategy::EmbedAbsolute,
+    // A post-uninstall stub still exists, so detect on pi's own agent dir
+    // rather than our file.
+    presence_probe: crate::install::pi::detect_installed,
+    own_step: None,
+    // A session loads the extensions it discovers once, as it starts
+    // (`core/extensions/loader.ts:886-935` @ v1.11.0); `/reload` reloads them
+    // in place by hand.
+    pickup: Pickup::NextStart,
+    #[cfg(test)]
+    consumes: &[],
+    #[cfg(test)]
+    registers: || pixtuoid_core::source::pi::DECODED_HOOK_EVENTS.to_vec(),
+};
+
 pub(crate) const ANTIGRAVITY: Target = Target {
     name: "antigravity",
     core_source: pixtuoid_core::source::antigravity::SOURCE_NAME,
@@ -782,6 +810,7 @@ pub(crate) const TARGETS: &[&Target] = &[
     &GROK,
     &KIMI,
     &OMP,
+    &PI,
     &DSH,
     &ANTIGRAVITY,
     &JCODE,

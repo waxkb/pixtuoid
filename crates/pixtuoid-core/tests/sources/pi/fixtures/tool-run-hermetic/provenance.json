@@ -1,0 +1,39 @@
+{
+  "origin": "recorded",
+  "cli": "pi",
+  "version": "1.11.0",
+  "captured": "2026-12-22",
+  "command": "just hermetic --record pi",
+  "deidentified": {
+    "method": "decoder-allowlist",
+    "blanked": 38
+  },
+  "aimock": "1.50.0",
+  "script": "tests/sources/pi/hermetic/tool-run.json",
+  "dropped": {
+    "os": "linux",
+    "at": {
+      "/message/content/*/type": [
+        "text"
+      ],
+      "/message/role": [
+        "system",
+        "user"
+      ],
+      "/type": [
+        "message",
+        "model_change"
+      ]
+    }
+  },
+  "sentinel_reads": {
+    "2026-12-22T07-40-02-141Z_01a29cb1-68dd-73c9-8e14-4b488aaf063b.jsonl": [
+      "4:/message/usage/cacheWrite",
+      "6:/message/usage/cacheWrite"
+    ],
+    "hook-payloads.jsonl": [
+      "1:/sessionFile",
+      "2:/sessionFile"
+    ]
+  }
+}

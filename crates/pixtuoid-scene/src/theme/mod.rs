@@ -342,6 +342,8 @@ pub struct SourceColors {
     /// DeepSeek Harness badge hue.
     pub(crate) dsh: Rgb,
     pub(crate) jcode: Rgb,
+    /// Pi badge hue.
+    pub(crate) pi: Rgb,
 }
 
 impl SourceColors {
@@ -349,7 +351,7 @@ impl SourceColors {
     /// guard and the count-pin test share, so a new source can't silently escape
     /// the per-theme distinctness check.
     #[cfg(test)]
-    pub(crate) fn all(&self) -> [Rgb; 14] {
+    pub(crate) fn all(&self) -> [Rgb; 15] {
         [
             self.claude_code,
             self.codex,
@@ -365,6 +367,7 @@ impl SourceColors {
             self.kimi,
             self.dsh,
             self.jcode,
+            self.pi,
         ]
     }
 
@@ -387,6 +390,7 @@ impl SourceColors {
             "km" => self.kimi,
             "ds" => self.dsh,
             "jc" => self.jcode,
+            "pi" => self.pi,
             _ => return None,
         })
     }

@@ -7,7 +7,7 @@
 
 use serde_json::{Value, json};
 
-use crate::install::target::{DSH, HERMES, OMP, OPENCLAW, OPENCODE, Target};
+use crate::install::target::{DSH, HERMES, OMP, OPENCLAW, OPENCODE, PI, Target};
 
 /// One plugin's row: its template, the host events it registers, and those it
 /// consumes itself and never forwards.
@@ -40,6 +40,7 @@ fn the_plugin_contract_is_the_committed_file() {
             row(&DSH, "dsh_plugin.mjs"),
             hermes,
             row(&OMP, "omp_extension.ts"),
+            row(&PI, "pi_extension.ts"),
             openclaw,
             opencode,
         ],

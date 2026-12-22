@@ -194,5 +194,19 @@
       "linux": "yes",
       "windows": "experimental"
     }
+  },
+  {
+    "id": "pi",
+    "badge": "pi·",
+    "badge_color": "#be9636",
+    "name": "Pi",
+    "url": "https://github.com/earendil-works/pi",
+    "status": "supported",
+    "transport": "session transcripts (default ~/.pi/agent/sessions/, redirectable by $PI_CODING_AGENT_DIR, $PI_CODING_AGENT_SESSION_DIR or the sessionDir setting) + a bridge extension (TS → agent-dir extensions/) for instant lifecycle",
+    "platforms": {
+      "macos": "yes",
+      "linux": "yes",
+      "windows": "experimental"
+    }
   }
 ]

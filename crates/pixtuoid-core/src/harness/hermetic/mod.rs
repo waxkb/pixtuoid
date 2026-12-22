@@ -655,6 +655,7 @@ pub const PROFILES: &[Profile] = &[
     profiles::openclaw::PROFILE,
     profiles::codewhale::PROFILE,
     profiles::jcode::PROFILE,
+    profiles::pi::PROFILE,
 ];
 
 /// The profile for `source`, if it has one.
@@ -685,6 +686,7 @@ pub const SHARDS: &[&[&str]] = &[
         "claude-code",
         "reasonix",
         "kimi",
+        "pi",
     ],
 ];
 

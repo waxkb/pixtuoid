@@ -524,7 +524,7 @@ mod tests {
                 "{source} Identity must stay pid: None"
             );
         }
-        for source in ["antigravity", "codewhale", "reasonix", "omp"] {
+        for source in ["antigravity", "codewhale", "reasonix", "omp", "pi"] {
             let mut evs = vec![AgentEvent::Identity {
                 agent_id: AgentId::from_parts(source, "ses_t"),
                 source: source.into(),

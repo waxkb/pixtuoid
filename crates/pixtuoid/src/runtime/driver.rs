@@ -23,6 +23,7 @@ use pixtuoid_core::source::daemon::{self, PresenceMsg};
 use pixtuoid_core::source::grok::GrokSource;
 use pixtuoid_core::source::hook::HookRouter;
 use pixtuoid_core::source::omp::OmpSource;
+use pixtuoid_core::source::pi::PiSource;
 use pixtuoid_core::state::MAX_FLOORS;
 use pixtuoid_core::{Reducer, SceneState, TaggedReceiver};
 use tokio::sync::mpsc;
@@ -163,6 +164,7 @@ pub(crate) fn build_source_set(
         CodexSource::default_paths().map(boxed),
         CopilotSource::default_paths().map(boxed),
         OmpSource::default_paths().map(boxed),
+        PiSource::default_paths().map(boxed),
         Some(boxed(GrokSource::default_paths())),
     ]
     .into_iter()

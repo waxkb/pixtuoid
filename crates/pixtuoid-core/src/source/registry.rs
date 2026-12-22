@@ -19,7 +19,7 @@ use crate::source::decoder::{
 };
 use crate::source::{
     AgentEvent, antigravity, claude_code, codewhale, codex, copilot, dsh, grok, hermes, jcode,
-    kimi, omp, openclaw, opencode, reasonix,
+    kimi, omp, openclaw, opencode, pi, reasonix,
 };
 
 /// The wire NAME of the per-call tool id in this source's hook payload, read by
@@ -545,6 +545,7 @@ pub const REGISTRY: &[SourceDescriptor] = &[
     grok::DESCRIPTOR,
     kimi::DESCRIPTOR,
     jcode::DESCRIPTOR,
+    pi::DESCRIPTOR,
 ];
 
 /// Linear scan — a handful of entries; a map would cost more ceremony than it
@@ -838,6 +839,11 @@ mod tests {
                 grok::SOURCE_NAME,
                 "/h/.grok/agent-host/projects/h-p/agent-transcripts/019e7762-9ded-7e33-be41-946ecf105bf4/019e7762-9ded-7e33-be41-946ecf105bf4.jsonl",
                 "019e7762-9ded-7e33-be41-946ecf105bf4",
+            ),
+            (
+                pi::SOURCE_NAME,
+                "/h/.pi/agent/sessions/--h-p--/2026-12-22T07-16-18-455Z_01a29c9b-af97-7601-a968-ebc772354efb.jsonl",
+                "01a29c9b-af97-7601-a968-ebc772354efb",
             ),
         ];
         for (source, path, want) in cases {

@@ -822,6 +822,8 @@ pub use native::{DynSource, Source, TaggedReceiver, TaggedSender};
 pub mod omp;
 pub mod openclaw;
 pub mod opencode;
+/// Pi coding agent transcript + bridge-extension source: decoder + `Source` adapter.
+pub mod pi;
 #[cfg(feature = "native")]
 mod proc_start;
 // `doc(hidden)`: plumbing for the binary's Linux focus walk; a Linux-only item

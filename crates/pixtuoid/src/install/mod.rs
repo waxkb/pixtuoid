@@ -15,6 +15,7 @@ pub(crate) mod merge;
 pub(crate) mod omp;
 pub(crate) mod openclaw;
 pub(crate) mod opencode;
+pub(crate) mod pi;
 pub(crate) mod reasonix;
 pub(crate) mod target;
 pub(crate) use target::TARGETS;

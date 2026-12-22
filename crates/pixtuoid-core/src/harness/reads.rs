@@ -440,6 +440,7 @@ pub(crate) const WRITE_STAMPS: &[(&str, &str, Spelling)] = &[
     ("codex", "timestamp", Spelling::Rfc3339),
     ("copilot", "timestamp", Spelling::Rfc3339),
     ("omp", "timestamp", Spelling::Rfc3339),
+    ("pi", "timestamp", Spelling::Rfc3339),
 ];
 
 /// Whether `key` under `at` is a transcript's or records file's write stamp

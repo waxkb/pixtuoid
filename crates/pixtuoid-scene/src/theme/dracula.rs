@@ -562,6 +562,11 @@ pub(crate) static DRACULA: Theme = Theme {
             g: 0xc0,
             b: 0x80,
         },
+        pi: Rgb {
+            r: 0xbd,
+            g: 0x93,
+            b: 0x44,
+        }, // wheat gold (brand-constant)
         dsh: Rgb {
             r: 0x4d,
             g: 0x6b,

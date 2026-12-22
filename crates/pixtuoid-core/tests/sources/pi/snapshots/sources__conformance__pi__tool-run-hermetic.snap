@@ -1,0 +1,59 @@
+---
+source: crates/pixtuoid-core/tests/sources/conformance.rs
+expression: events
+---
+- SessionStart:
+    agent_id: 9178921959604418169
+    source: pi
+    session_id: 01a29cb1-68dd-73c9-8e14-4b488aaf063b
+    cwd: /tmp/pixtuoid-capture/proj
+    parent_id: ~
+- Rename:
+    agent_id: 9178921959604418169
+    label: pi·hermetic
+- ModelInfo:
+    agent_id: 9178921959604418169
+    model: ~
+    effort: "off"
+- ModelInfo:
+    agent_id: 9178921959604418169
+    model: gpt-4.1
+    effort: "off"
+- Usage:
+    agent_id: 9178921959604418169
+    fresh_tokens: 634
+    reading_id: 333f4885
+    copy_id: "333f4885@2026-12-22T07:40:03.503Z"
+- ToolUseStart:
+    agent_id: 9178921959604418169
+    tool_use_id: call_xY4NYZEqsutcwaFw
+    detail:
+      Generic:
+        display: "read: NOTE.txt"
+    copy_id: "333f4885@2026-12-22T07:40:03.503Z#0"
+- ToolUseEnd:
+    agent_id: 9178921959604418169
+    tool_use_id: call_xY4NYZEqsutcwaFw
+- ModelInfo:
+    agent_id: 9178921959604418169
+    model: gpt-4.1
+    effort: "off"
+- Usage:
+    agent_id: 9178921959604418169
+    fresh_tokens: 630
+    reading_id: "57302840"
+    copy_id: "57302840@2026-12-22T07:40:04.413Z"
+- SessionStart:
+    agent_id: 9178921959604418169
+    source: pi
+    session_id: 01a29cb1-68dd-73c9-8e14-4b488aaf063b
+    cwd: /tmp/pixtuoid-capture/proj
+    parent_id: ~
+- Identity:
+    agent_id: 9178921959604418169
+    source: pi
+    session_id: 01a29cb1-68dd-73c9-8e14-4b488aaf063b
+    cwd: /tmp/pixtuoid-capture/proj
+- SessionEnd:
+    agent_id: 9178921959604418169
+    as_child: false

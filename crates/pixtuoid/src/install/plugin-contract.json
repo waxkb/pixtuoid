@@ -67,6 +67,15 @@
       "consumes": []
     },
     {
+      "source": "pi",
+      "file": "pi_extension.ts",
+      "registers": [
+        "session_start",
+        "session_shutdown"
+      ],
+      "consumes": []
+    },
+    {
       "source": "openclaw",
       "file": "openclaw_plugin.js",
       "registers": [

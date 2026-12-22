@@ -562,6 +562,11 @@ pub(crate) static TOKYO_NIGHT: Theme = Theme {
             g: 0xc0,
             b: 0x80,
         },
+        pi: Rgb {
+            r: 0xc8,
+            g: 0x8c,
+            b: 0x3a,
+        }, // wheat gold (brand-constant)
         dsh: Rgb {
             r: 0x4d,
             g: 0x6b,
