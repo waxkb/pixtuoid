@@ -141,6 +141,8 @@ uninvited.
   ([cpal#1421](https://github.com/RustAudio/cpal/issues/1421)). Homebrew's
   Linux bottle brings `alsa-lib`
   ([formula](https://github.com/Homebrew/homebrew-core/blob/0ce7fa3412710debd67d6bb1a0a124b155af1e7c/Formula/p/pixtuoid.rb#L21-L23)).
+  The Nix flake's package links `alsa-lib` and the graphics libraries the
+  floating window dlopens into its RUNPATH.
   `cargo install` needs `pkg-config` and the ALSA headers, `libasound2-dev`
   on Debian and Ubuntu or `alsa-lib-devel` on Fedora
   ([alsa-sys](https://github.com/diwic/alsa-sys/blob/v0.4.0/build.rs#L7-L11)),
@@ -179,9 +181,9 @@ and the full error is in the log file.
 
 Connecting a source installs a hook that runs the small `pixtuoid-hook` shim,
 so `connect` has to find it: first on `$PATH`, then next to the `pixtuoid`
-binary. Every packaged install (Homebrew, npm, the release archives) ships
-both, but `cargo install pixtuoid` installs only the main binary, and moving
-an install by hand can separate them.
+binary. Every packaged install (Homebrew, npm, the release archives, the Nix
+flake) ships both, but `cargo install pixtuoid` installs only the main binary,
+and moving an install by hand can separate them.
 
 Either install the shim (`cargo install pixtuoid-hook`), or set
 **`$PIXTUOID_HOOK`** to its absolute path. That wins over both places, and it

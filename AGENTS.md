@@ -76,6 +76,7 @@ scripts/  gen-media.py: the one driver for the README's committed media and the 
           each shipped plugin's selftest; in lib/, its harness and the openclaw tier
 policy/   CI contracts no linter sees (jq over yq) + behavior tests of workflow shell
 fuzz/     cargo-fuzz targets over harness::Drive and remote, its own workspace; `.clusterfuzzlite/` builds them for fuzz.yml
+flake.nix Nix package (both native binaries) and dev shell
 site/     Astro landing page; integrations/raycast/  Raycast extension
 ```
 

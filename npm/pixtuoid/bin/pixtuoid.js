@@ -19,7 +19,7 @@ if (!bin) {
           platform +
           "-" +
           arch +
-          "; install from source: `brew install pixtuoid` or `cargo install pixtuoid pixtuoid-hook`\n"
+          "; install from source: `brew install pixtuoid`, `cargo install pixtuoid pixtuoid-hook`, or `nix profile install github:pixtuoid/pixtuoid`\n"
   );
   process.exit(1);
 }

@@ -215,7 +215,8 @@ const installBody = install
   .map((m) => {
     const { notes, commands } = splitCmds(m.cmds);
     const aside = [m.blurb, ...notes].filter(Boolean).map(cell).join('; ');
-    return `**${cell(m.label)}**${aside ? ` (${aside})` : ''}:\n\n\`\`\`bash\n${commands.join('\n')}\n\`\`\``;
+    const lang = m.lang ?? 'bash';
+    return `**${cell(m.label)}**${aside ? ` (${aside})` : ''}:\n\n\`\`\`${lang}\n${commands.join('\n')}\n\`\`\``;
   })
   .join('\n\n');
 regenSection(
