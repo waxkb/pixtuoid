@@ -2,7 +2,7 @@
 
 use super::type_field;
 use crate::harness::hermetic::{
-    ConfigFile, Package, PerOs, Profile, Scenario, Shape, Surface, Turn,
+    ConfigFile, Package, PerOs, Profile, Scenario, Shape, Surface, Turn, TurnExit,
 };
 use crate::harness::plan::Placeholder;
 
@@ -65,7 +65,12 @@ pub(crate) const PROFILE: Profile = Profile {
         name: "tool-run",
         shape: Shape::ToolRun,
         surface: Surface::Headless,
-        expects: &["session_start", "session_shutdown"],
+        expects: &[
+            "session_start",
+            "session_shutdown",
+            "agent_start",
+            "agent_settled",
+        ],
         turn: Turn::PROFILE,
     }],
     script_vars: &[],
@@ -78,6 +83,11 @@ pub(crate) const PROFILE: Profile = Profile {
     live: None,
     daemon: None,
     server_stop: None,
-    // No turn brackets in the transcript (`brackets_turns: false`).
-    turn_exits: &[],
+    // `agent_settled` closes every run, an aborted one included
+    // (`docs/extensions.md` "agent_start / agent_end / agent_settled").
+    turn_exits: &[TurnExit {
+        exit: "agent_settled",
+        with: None,
+        scenario: "tool-run",
+    }],
 };

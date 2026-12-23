@@ -3,57 +3,67 @@ source: crates/pixtuoid-core/tests/sources/conformance.rs
 expression: events
 ---
 - SessionStart:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     source: pi
-    session_id: 01a29cb1-68dd-73c9-8e14-4b488aaf063b
+    session_id: 01a2a4fd-8b20-7285-ab62-27727a385a66
     cwd: /tmp/pixtuoid-capture/proj
     parent_id: ~
 - Rename:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     label: pi·hermetic
 - ModelInfo:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     model: ~
     effort: "off"
 - ModelInfo:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     model: gpt-4.1
     effort: "off"
 - Usage:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     fresh_tokens: 634
-    reading_id: 333f4885
-    copy_id: "333f4885@2026-12-22T07:40:03.503Z"
+    reading_id: d9cb97b6
+    copy_id: "d9cb97b6@2026-12-23T22:20:10.746Z"
 - ToolUseStart:
-    agent_id: 9178921959604418169
-    tool_use_id: call_xY4NYZEqsutcwaFw
+    agent_id: 6667635183417904576
+    tool_use_id: call_378Zau5uAHHjTB89
     detail:
       Generic:
         display: "read: NOTE.txt"
-    copy_id: "333f4885@2026-12-22T07:40:03.503Z#0"
+    copy_id: "d9cb97b6@2026-12-23T22:20:10.746Z#0"
 - ToolUseEnd:
-    agent_id: 9178921959604418169
-    tool_use_id: call_xY4NYZEqsutcwaFw
+    agent_id: 6667635183417904576
+    tool_use_id: call_378Zau5uAHHjTB89
 - ModelInfo:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     model: gpt-4.1
     effort: "off"
 - Usage:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     fresh_tokens: 630
-    reading_id: "57302840"
-    copy_id: "57302840@2026-12-22T07:40:04.413Z"
+    reading_id: 893e525d
+    copy_id: "893e525d@2026-12-23T22:20:11.657Z"
 - SessionStart:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     source: pi
-    session_id: 01a29cb1-68dd-73c9-8e14-4b488aaf063b
+    session_id: 01a2a4fd-8b20-7285-ab62-27727a385a66
     cwd: /tmp/pixtuoid-capture/proj
     parent_id: ~
 - Identity:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     source: pi
-    session_id: 01a29cb1-68dd-73c9-8e14-4b488aaf063b
+    session_id: 01a2a4fd-8b20-7285-ab62-27727a385a66
     cwd: /tmp/pixtuoid-capture/proj
+- TurnStart:
+    agent_id: 6667635183417904576
+    turn:
+      Id: 101834.1798064409485.1
+- TurnEnd:
+    agent_id: 6667635183417904576
+    turn:
+      Id: 101834.1798064409485.1
+- TurnEnd:
+    agent_id: 6667635183417904576
 - SessionEnd:
-    agent_id: 9178921959604418169
+    agent_id: 6667635183417904576
     as_child: false

@@ -25,6 +25,8 @@ fn the_plugin_contract_is_the_committed_file() {
     let mut opencode = row(&OPENCODE, "opencode_plugin.ts");
     opencode["data_fields"] = json!(pixtuoid_core::source::opencode::DECODED_DATA_FIELDS);
     opencode["turn_key"] = json!(pixtuoid_core::source::opencode::TURN);
+    let mut pi = row(&PI, "pi_extension.ts");
+    pi["turn_key"] = json!(pixtuoid_core::source::pi::TURN);
     let mut hermes = row(&HERMES, "hermes_plugin.py");
     hermes["fields"] = json!(pixtuoid_core::source::hermes::DECODED_FIELDS);
     hermes["detail_keys"] = json!(pixtuoid_core::source::hermes::DETAIL_KEYS);
@@ -40,7 +42,7 @@ fn the_plugin_contract_is_the_committed_file() {
             row(&DSH, "dsh_plugin.mjs"),
             hermes,
             row(&OMP, "omp_extension.ts"),
-            row(&PI, "pi_extension.ts"),
+            pi,
             openclaw,
             opencode,
         ],
