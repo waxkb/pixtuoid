@@ -1304,6 +1304,12 @@ mod tests {
                 "event",
                 "DECODED_EVENTS",
             ),
+            (
+                "pi.rs",
+                "decode_pi_hook_payload",
+                "ty",
+                "DECODED_HOOK_EVENTS",
+            ),
         ] {
             let src = std::fs::read_to_string(source_root().join(module)).expect("readable");
             let file = syn::parse_file(&src).expect("parses");

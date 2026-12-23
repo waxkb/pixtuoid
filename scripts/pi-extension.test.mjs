@@ -6,9 +6,13 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { POSIX, assertRegisters, assertShimContract, recorded, render } from "./lib/plugin-harness.mjs";
+import { POSIX, assertRegisters, assertShimContract, recorded, render, row } from "./lib/plugin-harness.mjs";
 
 const SOURCE = "pi";
+const { turn_key: turnKey = "" } = row(SOURCE);
+
+/** The events that bracket one agent run, so carry its key. */
+const BRACKETS = ["agent_start", "agent_settled"];
 
 const ctx = {
   cwd: "/r",
@@ -67,8 +71,27 @@ test("each event reaches the shim as its own type, with only the allowlist", { s
     cwd: "/r",
     _pid: process.pid,
   };
-  for (const p of payloads) assert.deepEqual(p, { type: p.type, ...at });
+  for (const p of payloads) {
+    const bracket = BRACKETS.includes(p.type) ? { [turnKey]: p[turnKey] } : {};
+    assert.deepEqual(p, { type: p.type, ...at, ...bracket });
+  }
   await assertShimContract(SOURCE, argvFile, payloads);
+});
+
+test("a run's two brackets name one fresh key", { skip: !POSIX }, async (t) => {
+  const { module, outFile } = await render(t, SOURCE);
+  const handlers = load(module);
+  // A settle with no start observed names no turn, so the decoder ends
+  // whatever is open instead of a key it never opened.
+  handlers.agent_settled({ type: "agent_settled" }, ctx);
+  handlers.agent_start({ type: "agent_start" }, ctx);
+  handlers.agent_settled({ type: "agent_settled" }, ctx);
+  handlers.agent_start({ type: "agent_start" }, ctx);
+  const turns = (await recorded(outFile)).map((p) => p[turnKey]);
+  const [settledFirst, firstStart, firstSettled, secondStart] = turns;
+  assert.equal(settledFirst, undefined);
+  assert.ok(firstStart && firstStart === firstSettled, `${firstStart} vs ${firstSettled}`);
+  assert.notEqual(secondStart, firstStart, "a second run mints a second key");
 });
 
 test("an ephemeral session omits sessionFile and still keys on its id", { skip: !POSIX }, async (t) => {

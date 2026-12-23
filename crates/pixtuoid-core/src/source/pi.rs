@@ -6,9 +6,9 @@
 //! extension modules — so the hook plane is a pixtuoid-owned bridge extension
 //! (`pixtuoid/src/install/pi_extension.ts`, auto-discovered from the agent
 //! dir's `extensions/`) whose payloads `decode_pi_hook_payload` claims. It
-//! forwards what the transcript can never carry: pre-persist presence, and the
-//! clean exit (pi writes no end record into the transcript) with the process's
-//! own `_pid`. Both transports key on the transcript file's stem
+//! forwards what the transcript can never carry: pre-persist presence, the
+//! run's turn brackets, and the clean exit (pi writes no end record into the
+//! transcript) with the process's own `_pid`. Both transports key on the transcript file's stem
 //! ([`pi_id_from_path`]), so they mint ONE AgentId per session; with the bridge
 //! missing the transcript alone carries the session.
 //!
@@ -34,6 +34,7 @@ use crate::source::registry::{
     SourceDescriptor, SourceKind, Transcript,
 };
 use crate::source::{AgentEvent, CopyId, ToolDetail};
+use crate::state::TurnKey;
 
 #[cfg(feature = "native")]
 mod native;
@@ -85,9 +86,13 @@ pub(crate) const DESCRIPTOR: SourceDescriptor = SourceDescriptor {
             delegations_are_hook_silent: false,
             child_end_inference: ChildEndInference::None,
             child_hooks_unnamed: false,
-            // The transcript carries no turn brackets, so a start with no sure
-            // end could hold Running until the stale sweep.
-            brackets_turns: false,
+            // One ordered stream: the bridge runs IN-PROCESS and each event is
+            // one synchronous `spawnSync` call, so its payloads reach the ledger
+            // in order. Every run's end is written — `agent_settled` on a normal,
+            // an aborted or a retried run alike (`docs/extensions.md`
+            // "agent_start / agent_end / agent_settled"), `session_shutdown` on
+            // teardown, and the stamped pid's watch on an abrupt exit.
+            brackets_turns: true,
         },
         // The bridge extension runs IN-PROCESS (`core/extensions/runner.ts:1-40`),
         // so its stamped `process.pid` IS pi's own — PluginStamp trust.
@@ -439,13 +444,31 @@ fn pi_tool_detail(tool: &str, args: Option<&Value>) -> ToolDetail {
 /// `install/pi_extension.ts`.
 const HOOK_SESSION_START: &str = "session_start";
 const HOOK_SESSION_SHUTDOWN: &str = "session_shutdown";
+/// A low-level agent run begins (`docs/extensions.md`
+/// "agent_start / agent_end / agent_settled").
+const HOOK_AGENT_START: &str = "agent_start";
+/// The run is over: pi will not continue it by itself, retries, compaction and
+/// queued follow-ups included, and an aborted run reaches it too (`:662-696`).
+const HOOK_AGENT_SETTLED: &str = "agent_settled";
+
+/// The run key the bridge mints, since neither agent event carries one and both
+/// brackets of one run must name the same turn. Pinned to
+/// `install/pi_extension.ts` by its selftest, through
+/// `the_plugin_contract_is_the_committed_file`.
+#[doc(hidden)]
+pub const TURN: &str = "turn";
 
 /// The hook event types this decoder turns into events, pinned to the dispatch arms by
 /// `every_exported_set_is_exactly_its_dispatch_arms` and to the TS
 /// extension's registrations by its selftest, through `the_plugin_contract_is_the_committed_file`.
 #[cfg(any(test, feature = "harness"))]
 #[doc(hidden)]
-pub const DECODED_HOOK_EVENTS: &[&str] = &[HOOK_SESSION_START, HOOK_SESSION_SHUTDOWN];
+pub const DECODED_HOOK_EVENTS: &[&str] = &[
+    HOOK_SESSION_START,
+    HOOK_SESSION_SHUTDOWN,
+    HOOK_AGENT_START,
+    HOOK_AGENT_SETTLED,
+];
 
 /// Where the bridge extension's payload (`install/pi_extension.ts`) names its
 /// event and session. Its session is `sessionId` (`getSessionId(): string`,
@@ -497,6 +520,10 @@ pub(crate) fn decode_pi_hook_payload(hook: &Hook<'_>) -> Result<Option<Vec<Agent
     };
     let identity = || AgentEvent::identity(agent_id, SOURCE_NAME, key.clone(), cwd());
 
+    // Opaque, not a `Seq`: the key is minted per process, so a resumed session
+    // file's fresh keys name no order against the dead life's.
+    let turn = || non_empty(obj, TURN).map(|k| TurnKey::Id(k.into()));
+
     Ok(Some(match ty {
         HOOK_SESSION_START => vec![
             AgentEvent::SessionStart {
@@ -508,9 +535,22 @@ pub(crate) fn decode_pi_hook_payload(hook: &Hook<'_>) -> Result<Option<Vec<Agent
             },
             identity(),
         ],
-        HOOK_SESSION_SHUTDOWN => vec![AgentEvent::SessionEnd {
-            agent_id,
-            as_child: false,
+        HOOK_SESSION_SHUTDOWN => vec![
+            // Teardown ends a run still in flight, so its turn closes here and
+            // not with the slot's exit walk.
+            AgentEvent::turn_end(agent_id),
+            AgentEvent::SessionEnd {
+                agent_id,
+                as_child: false,
+            },
+        ],
+        HOOK_AGENT_START => required(SOURCE_NAME, ty, TURN, |_| turn())
+            .map(|turn| AgentEvent::TurnStart { agent_id, turn })
+            .into_iter()
+            .collect(),
+        HOOK_AGENT_SETTLED => vec![match turn() {
+            Some(turn) => AgentEvent::keyed_turn_end(agent_id, turn),
+            None => AgentEvent::turn_end(agent_id),
         }],
         _ => return Ok(None),
     }))
@@ -719,7 +759,7 @@ mod tests {
         }))
         .expect("decodes");
         assert!(
-            matches!(events.as_slice(), [AgentEvent::SessionEnd { agent_id, as_child: false }] if *agent_id == id)
+            matches!(events.as_slice(), [AgentEvent::TurnEnd { agent_id: t, turn: None }, AgentEvent::SessionEnd { agent_id, as_child: false }] if *agent_id == id && *t == id)
         );
 
         // --no-session: no file, the bare sessionId keys it.
@@ -732,6 +772,40 @@ mod tests {
         .expect("decodes");
         let eph = AgentId::from_parts(SOURCE_NAME, "eph-1");
         assert!(matches!(events[0], AgentEvent::SessionStart { agent_id, .. } if agent_id == eph));
+    }
+
+    /// The bridge's run brackets: one keyed `TurnStart`/`TurnEnd` pair per run,
+    /// an opaque key (a resumed file's keys name no order), and a settled one
+    /// whose key is missing still ends whatever is open.
+    #[test]
+    fn a_runs_brackets_pair_on_the_bridges_key() {
+        let turn = |ty: &str, key: Option<&str>| {
+            let mut v = json!({
+                "_pixtuoid_source": "pi",
+                "type": ty,
+                "sessionFile": transcript(STEM),
+                "sessionId": "01a29c9b-af97-7601-a968-ebc772354efb",
+            });
+            if let Some(k) = key {
+                v[TURN] = json!(k);
+            }
+            hook(v).expect("decodes")
+        };
+        let id = AgentId::from_parts(SOURCE_NAME, "01a29c9b-af97-7601-a968-ebc772354efb");
+        assert!(matches!(
+            turn("agent_start", Some("1.2.3")).as_slice(),
+            [AgentEvent::TurnStart { agent_id, turn }] if *agent_id == id && *turn == TurnKey::Id("1.2.3".into())
+        ));
+        assert!(matches!(
+            turn("agent_settled", Some("1.2.3")).as_slice(),
+            [AgentEvent::TurnEnd { agent_id, turn: Some(t) }] if *agent_id == id && *t == TurnKey::Id("1.2.3".into())
+        ));
+        assert!(matches!(
+            turn("agent_settled", None).as_slice(),
+            [AgentEvent::TurnEnd { turn: None, .. }]
+        ));
+        // A start naming no key cannot open one, and opens nothing.
+        assert!(turn("agent_start", None).is_empty());
     }
 
     #[test]

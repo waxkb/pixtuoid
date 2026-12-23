@@ -71,9 +71,12 @@
       "file": "pi_extension.ts",
       "registers": [
         "session_start",
-        "session_shutdown"
+        "session_shutdown",
+        "agent_start",
+        "agent_settled"
       ],
-      "consumes": []
+      "consumes": [],
+      "turn_key": "turn"
     },
     {
       "source": "openclaw",

@@ -1,2 +1,4 @@
-{"type":"session_start","sessionFile":"","sessionId":"01a29cb1-68dd-73c9-8e14-4b488aaf063b","cwd":"/tmp/pixtuoid-capture/proj","_pid":119600,"_shim_ts_ms":1797925202261,"_pixtuoid_source":"pi"}
-{"type":"session_shutdown","sessionFile":"","sessionId":"01a29cb1-68dd-73c9-8e14-4b488aaf063b","cwd":"","_pid":119600,"_shim_ts_ms":1797925204415,"_pixtuoid_source":"pi"}
+{"type":"session_start","sessionFile":"","sessionId":"01a2a4fd-8b20-7285-ab62-27727a385a66","cwd":"/tmp/pixtuoid-capture/proj","_pid":101834,"_shim_ts_ms":1798064409502,"_pixtuoid_source":"pi"}
+{"type":"agent_start","turn":"101834.1798064409485.1","sessionFile":"","sessionId":"01a2a4fd-8b20-7285-ab62-27727a385a66","cwd":"","_pid":101834,"_shim_ts_ms":1798064409504,"_pixtuoid_source":"pi"}
+{"type":"agent_settled","turn":"101834.1798064409485.1","sessionFile":"","sessionId":"01a2a4fd-8b20-7285-ab62-27727a385a66","cwd":"","_pid":101834,"_shim_ts_ms":1798064411658,"_pixtuoid_source":"pi"}
+{"type":"session_shutdown","sessionFile":"","sessionId":"01a2a4fd-8b20-7285-ab62-27727a385a66","cwd":"","_pid":101834,"_shim_ts_ms":1798064411659,"_pixtuoid_source":"pi"}
